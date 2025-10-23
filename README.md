@@ -129,3 +129,56 @@ learning-OpenCV/
 
 This is a learning project. Feel free to modify and experiment with the code!
 
+# All the above parts are from a friend's prototype online, below is the part that I changed and added features
+
+## Updates from Original Version
+This version extends the original prototype with multiple enhancements and new gesture types for more realistic and reliable detection.
+
+## New Gestures Added
+
+The system now recognizes five distinct gestures:
+Finger in Mouth – Index finger near the mouth area
+Pointing Finger – Index finger extended, other fingers curled
+Thumb Up – Thumb raised upward, other fingers curled
+Two Hands – Both hands visible in the frame
+“Shh” Gesture – Index finger placed vertically at the center of the mouth
+
+Each gesture triggers a corresponding image (e.g., image_shh.jpg, image_thumb_up.jpg, etc.) displayed in the second window.
+
+# Gesture Smoothing & Stability
+To reduce flickering and false positives:
+A gesture history buffer stores recent detections.
+A gesture is considered “stable” only after appearing consistently across multiple frames (MIN_HOLD_FRAMES = 10).
+This ensures smoother transitions and reliable gesture locking.
+
+# Face & Mouth Tracking
+
+Integrated MediaPipe FaceMesh to locate the mouth center precisely:
+Used for “finger in mouth” and “shh” gestures.
+Improves accuracy compared to hard-coded mouth zones.
+
+# Dual-Window Display
+
+The program now opens two synchronized OpenCV windows:
+Camera Feed: Live video stream with face and hand landmarks drawn.
+Detected Gesture: Displays the corresponding gesture image in real-time.
+You can drag or resize these windows freely.
+
+## Code Improvements
+
+Modular gesture recognition functions for clarity.
+Centralized image loading and resizing (load_and_resize()).
+Clean and maintainable logic in the main loop.
+Added on-screen text hints and quit instruction (Press 'q' to quit).
+
+# Updated Project Structure
+
+learning-OpenCV/
+├── gesture_recognition.py      # Enhanced version with 5 gesture detections
+├── requirements.txt
+├── README.md
+├── image_finger_mouth.jpg
+├── image_pointing.jpg
+├── image_thumb_up.jpg
+├── image_two_hands.jpg
+└── image_shh.jpg
